@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+  <head>
+    {% include head.html %}
+  </head>
+  <body>
+    {% include preloader.html %}
+
+    {% include header.html %}
+
+    {{ content }}
+
+    {% include footer.html %}
+
+    <!-- ========================= scroll-top ========================= -->
+    <a href="#" class="scroll-top btn-hover">
+      <i class="lni lni-chevron-up"></i>
+    </a>
+
+    <!-- ========================= JS here ========================= -->
+    <script src="assets/js/bootstrap-5.0.0-beta2.min.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/polyfill.js"></script>
+    <script src="assets/js/main.js"></script>
+    {% if page.page_js %}<script src="{{ page.page_js }}"></script>{% endif %}
+  </body>
+</html>

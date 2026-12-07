@@ -1221,10 +1221,18 @@ p {
   height: auto;
 }
 
+/* Brand column is wider than the link columns so the tagline reads on fewer lines */
 @media only screen and (min-width: 992px) {
   .footer .footer-brand {
     max-width: 400px;
     text-align: center;
+  }
+}
+
+/* container is 1320px from 1400px up; below that the extra width would wrap a column */
+@media only screen and (min-width: 1400px) {
+  .footer .footer-brand {
+    max-width: 480px;
   }
 }
 

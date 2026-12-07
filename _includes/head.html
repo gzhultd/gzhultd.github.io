@@ -1,0 +1,54 @@
+{%- assign c = site.data.company -%}
+{%- assign social_desc = page.social_description | default: page.description -%}
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>{{ page.title | escape }}</title>
+    <meta name="description" content="{{ page.description | escape }}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href="{{ page.canonical }}" />
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png"/>
+
+    <!-- ========================= Open Graph / Twitter ========================= -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="{{ c.name }}" />
+    <meta property="og:title" content="{{ page.title | escape }}" />
+    <meta property="og:description" content="{{ social_desc | escape }}" />
+    <meta property="og:url" content="{{ page.canonical }}" />
+    <meta property="og:image" content="{{ c.site_url }}/{{ c.logo }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ page.title | escape }}" />
+    <meta name="twitter:description" content="{{ social_desc | escape }}" />
+    <meta name="twitter:image" content="{{ c.site_url }}/{{ c.logo }}" />
+{%- if page.structured_data %}
+
+    <!-- ========================= Structured data ========================= -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "{{ c.name }}",
+      "url": "{{ c.site_url }}/",
+      "logo": "{{ c.site_url }}/{{ c.logo }}",
+      "email": "{{ c.email }}",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "{{ c.address.street }}",
+        "addressLocality": "{{ c.address.locality }}",
+        "postalCode": "{{ c.address.postcode }}",
+        "addressCountry": "{{ c.address.country_code }}"
+      },
+      "sameAs": [
+{%- for p in c.products %}
+        "{{ p.url }}"{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+      ]
+    }
+    </script>
+{%- endif %}
+
+    <!-- ========================= CSS here ========================= -->
+    <link rel="stylesheet" href="assets/css/bootstrap-5.0.0-beta2.min.css" />
+    <link rel="stylesheet" href="assets/css/LineIcons.2.0.css"/>
+    <link rel="stylesheet" href="assets/css/animate.css"/>
+    <link rel="stylesheet" href="assets/css/main.css"/>
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css"/>

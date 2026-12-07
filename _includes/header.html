@@ -1,0 +1,52 @@
+{%- comment -%}
+  On the homepage the nav uses in-page anchors + scroll-spy (.page-scroll);
+  on other pages it links back to index.html#section.
+{%- endcomment -%}
+{%- assign c = site.data.company -%}
+{%- if page.name == "index.html" -%}
+  {%- assign home = true -%}
+  {%- assign prefix = "" -%}
+{%- else -%}
+  {%- assign home = false -%}
+  {%- assign prefix = "index.html" -%}
+{%- endif -%}
+    <!-- ========================= header start ========================= -->
+    <header class="header">
+      <div class="navbar-area">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-12">
+              <nav class="navbar navbar-expand-lg">
+                <a class="navbar-brand" href="index.html">
+                  <img src="{{ c.logo }}" alt="Logo" />
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent">
+                  <div class="ms-auto">
+                    <ul id="nav" class="navbar-nav ms-auto">
+{%- for item in c.nav %}
+                      <li class="nav-item">
+                        <a {% if home %}class="page-scroll{% if forloop.first %} active{% endif %}" {% endif %}href="{{ prefix }}#{{ item.anchor }}">{{ item.label }}</a>
+                      </li>
+{%- endfor %}
+                    </ul>
+                  </div>
+                </div>
+                <div class="header-btn">
+{%- if home %}
+                  <a href="contact.html" class="main-btn btn-hover">Contact Us</a>
+{%- else %}
+                  <a class="main-btn contact-btn-disabled">Contact Us</a>
+{%- endif %}
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- ========================= header end ========================= -->

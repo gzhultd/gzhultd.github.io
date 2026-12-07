@@ -1,0 +1,59 @@
+{%- assign c = site.data.company -%}
+{%- if page.name == "index.html" -%}
+  {%- assign home = true -%}
+  {%- assign prefix = "" -%}
+{%- else -%}
+  {%- assign home = false -%}
+  {%- assign prefix = "index.html" -%}
+{%- endif -%}
+    <!-- ========================= footer start ========================= -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row justify-content-center text-center text-lg-start">
+          <div class="col-lg-auto col-md-6 col-sm-10 footer-brand px-lg-4 px-xl-5">
+            <div class="footer-widget">
+              <div class="logo">
+                <a href="index.html"><img src="{{ c.logo }}" alt="GZhu logo"></a>
+              </div>
+              <p class="desc">Your local technology partner,<br>helping Kiwi businesses adapt, innovate, and lead.</p>
+            </div>
+          </div>
+          <div class="col-lg-auto col-md-6 col-sm-5 px-lg-4 px-xl-5">
+            <div class="footer-widget">
+              <h3>Company</h3>
+              <ul class="links">
+{%- for item in c.nav %}{% if item.footer %}
+                <li><a href="{{ prefix }}#{{ item.anchor }}"{% if home %} class="page-scroll"{% endif %}>{{ item.label }}</a></li>
+{%- endif %}{% endfor %}
+                <li><a href="contact.html">Contact Us</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-auto col-md-6 col-sm-5 px-lg-4 px-xl-5">
+            <div class="footer-widget">
+              <h3>Products</h3>
+              <ul class="links">
+{%- for p in c.products %}
+                <li><a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }} ↗</a></li>
+{%- endfor %}
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-auto col-md-6 col-sm-10 px-lg-4 px-xl-5">
+            <div class="footer-widget">
+              <h3>Get in Touch</h3>
+              <ul class="links">
+                <li><a href="mailto:{{ c.email }}">{{ c.email }}</a></li>
+                <li class="address">{{ c.address.street }}<br>{{ c.address.locality }} {{ c.address.postcode }}<br>{{ c.address.country }}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="copyright">
+          <p>© {{ "now" | date: "%Y" }} {{ c.name }}. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <!-- ========================= footer end ========================= -->

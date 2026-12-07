@@ -1,0 +1,29 @@
+# Single source of truth for details shared across pages
+# (header, footer, structured data). Edit here, not in each page.
+
+name: GZhu Limited
+site_url: https://www.gzhu.co.nz
+logo: assets/images/logo/gzhu.png
+
+email: info@gzhu.co.nz
+address:
+  street: Level 7, 109 Queen Street
+  locality: Auckland Central
+  postcode: "1010"
+  country: New Zealand
+  country_code: NZ
+
+# Homepage section anchors, in page order. Used by the header nav
+# (all items) and the footer "Company" column (items with footer: true).
+nav:
+  - { label: Home,      anchor: home }
+  - { label: Services,  anchor: services,   footer: true }
+  - { label: Industries, anchor: industries, footer: true }
+  - { label: Clients,   anchor: clients,    footer: true }
+  - { label: Our work,  anchor: OurWork,    footer: true }
+  - { label: Products,  anchor: products }
+
+# Our own products: footer "Products" column and structured data (sameAs).
+products:
+  - { name: gate,    url: "https://gate.gzhu.co.nz" }
+  - { name: Jielong, url: "https://jielong.gzhu.co.nz/" }
