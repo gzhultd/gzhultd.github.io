@@ -12,6 +12,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Keep section titles clear of the fixed navbar when jumping to an anchor.
+   Sections already have 80px+ top padding, so this only needs to cover the rest. */
+section[id] {
+  scroll-margin-top: 60px;
+}
+
 body {
   font-family: "Inter", sans-serif;
   font-weight: normal;
