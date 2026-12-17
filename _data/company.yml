@@ -8,9 +8,6 @@ logo: assets/images/logo/gzhu.png
 email: info@gzhu.co.nz
 phone: "+64 22 083 1619"
 address:
-  locality: Auckland Central
-  postcode: "1010"
-  country: New Zealand
   country_code: NZ
 
 # Homepage section anchors, in page order. Used by the header nav
