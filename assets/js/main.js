@@ -1,6 +1,11 @@
 
 (function() {
 
+    // Footer year: the Liquid value is fixed at build time, so refresh it in the browser
+    document.querySelectorAll('.copyright-year').forEach(elem => {
+        elem.textContent = new Date().getFullYear();
+    });
+
     //===== Preloader
 	window.onload = function () {
 		window.setTimeout(fadeout, 500);
