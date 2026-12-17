@@ -44,7 +44,8 @@
               <h3>Get in Touch</h3>
               <ul class="links">
                 <li><a href="mailto:{{ c.email }}">{{ c.email }}</a></li>
-                <li class="address">{{ c.address.street }}<br>{{ c.address.locality }} {{ c.address.postcode }}<br>{{ c.address.country }}</li>
+                <li><a href="tel:{{ c.phone | remove: " " }}">{{ c.phone }}</a></li>
+                <li class="address">{% if c.address.street %}{{ c.address.street }}<br>{% endif %}{{ c.address.locality }} {{ c.address.postcode }}<br>{{ c.address.country }}</li>
               </ul>
             </div>
           </div>

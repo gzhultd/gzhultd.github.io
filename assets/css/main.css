@@ -798,6 +798,8 @@ p {
 .feature-section-1 {
   position: relative;
   z-index: 1;
+  /* the 120%-wide ::after background would otherwise widen the page on phones */
+  overflow-x: clip;
 }
 
 .feature-section-1::after {

@@ -30,9 +30,12 @@
       "url": "{{ c.site_url }}/",
       "logo": "{{ c.site_url }}/{{ c.logo }}",
       "email": "{{ c.email }}",
+      "telephone": "{{ c.phone }}",
       "address": {
         "@type": "PostalAddress",
+{%- if c.address.street %}
         "streetAddress": "{{ c.address.street }}",
+{%- endif %}
         "addressLocality": "{{ c.address.locality }}",
         "postalCode": "{{ c.address.postcode }}",
         "addressCountry": "{{ c.address.country_code }}"
